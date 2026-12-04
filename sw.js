@@ -1,5 +1,5 @@
 // يحفظ البرنامج ومكتباته بعد أول فتح ليعمل بدون إنترنت
-const CACHE = 'solar-v20';
+const CACHE = 'solar-v21';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png',
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
   'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js'];

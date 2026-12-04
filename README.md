@@ -12,3 +12,11 @@
 - `sw.js` و `manifest.webmanifest` والأيقونات: للتثبيت على الهاتف والعمل بدون إنترنت.
 
 بيانات الشركة والشعار تُحفظ في متصفح كل جهاز على حدة.
+
+## تطبيق الأندرويد (APK) وبرنامج ويندوز (EXE)
+يبنيهما GitHub تلقائياً عند رفع أي تحديث لـ `index.html` (ملف `.github/workflows/build-apps.yml`):
+- افتح تبويب **Actions** لمتابعة البناء (يستغرق نحو 10 دقائق).
+- عند انتهائه تجد الملفات في صفحة **Releases** للمستودع:
+  - `SolarDesigner.apk` للأندرويد.
+  - `SolarDesigner-Setup.exe` برنامج ويندوز بالتثبيت، و `SolarDesigner-Portable.exe` يعمل بدون تثبيت.
+- يمكن تشغيل البناء يدوياً من Actions ← Build APK and EXE ← Run workflow.

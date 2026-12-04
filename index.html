@@ -1837,6 +1837,13 @@ async function saveFile(name, blob) {
   let dl = null;
   try { dl = typeof claude !== 'undefined' && claude.use ? await claude.use('downloads') : null; } catch (e) { dl = null; }
   if (dl) { await dl.save({ filename: name, data: blob }); return 'saved'; }
+  const Cap = window.Capacitor;
+  if (Cap && Cap.isNativePlatform && Cap.isNativePlatform() && Cap.Plugins && Cap.Plugins.Filesystem) { // تطبيق الأندرويد
+    const b64 = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); });
+    const w = await Cap.Plugins.Filesystem.writeFile({ path: name, data: b64, directory: 'CACHE' });
+    if (Cap.Plugins.Share) { try { await Cap.Plugins.Share.share({ title: name, files: [w.uri], dialogTitle: 'حفظ أو مشاركة التقرير' }); } catch (e) { } }
+    return 'shared';
+  }
   const url = URL.createObjectURL(blob), a = document.createElement('a');
   a.href = url; a.download = name; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000); return 'downloaded';
@@ -2114,5 +2121,5 @@ $('expDocx').addEventListener('click', () => exportReport('docx'));
 renderObs(); renderGrp(); renderNb(); syncLabels(); resize(); build();
  requestAnimationFrame(loop);
 }
-</script><script>if ('serviceWorker' in navigator && /github\.io$|^localhost$|^127\./.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</script><script>if ('serviceWorker' in navigator && /github\.io$|^localhost$|^127\./.test(location.hostname) && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body></html>
